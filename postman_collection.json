@@ -1,0 +1,173 @@
+{
+  "info": {
+    "name": "Student Directory API",
+    "description": "Collection for testing Student Directory API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "students"]
+        },
+        "description": "Retrieve all students from the database"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Student by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "students", "1"]
+        },
+        "description": "Retrieve a specific student by their ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"New Student\",\n  \"age\": 20,\n  \"group\": \"CS-106\",\n  \"email\": \"newstudent@example.com\",\n  \"avatar_url\": \"https://i.pravatar.cc/150?img=20\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "students"]
+        },
+        "description": "Create a new student record"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Student\",\n  \"age\": 21,\n  \"group\": \"CS-107\",\n  \"email\": \"updated@example.com\",\n  \"avatar_url\": \"https://i.pravatar.cc/150?img=21\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "students", "1"]
+        },
+        "description": "Update an existing student record"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "students", "1"]
+        },
+        "description": "Delete a student record by ID"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Student - Validation Error (Age)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Student\",\n  \"age\": 15,\n  \"group\": \"CS-101\",\n  \"email\": \"test@example.com\",\n  \"avatar_url\": \"https://i.pravatar.cc/150?img=1\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "students"]
+        },
+        "description": "Test validation error - age too low (should be >= 16)"
+      },
+      "response": []
+    },
+    {
+      "name": "Create Student - Duplicate Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Duplicate Test\",\n  \"age\": 20,\n  \"group\": \"CS-101\",\n  \"email\": \"john.doe@example.com\",\n  \"avatar_url\": \"https://i.pravatar.cc/150?img=1\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "students"]
+        },
+        "description": "Test duplicate email error (john.doe@example.com already exists)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Student - Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/students/9999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["api", "students", "9999"]
+        },
+        "description": "Test 404 error - student ID does not exist"
+      },
+      "response": []
+    }
+  ]
+}
